@@ -1,0 +1,74 @@
+# pstack、Matt Pocock Skills、Spec Kit 工作流比較
+
+**pstack for Codex** 適合把一個已有明確完成條件的工程任務交給主代理，依任務類型分工並取得可檢查的證據。**Matt Pocock Skills** 適合在既有流程中插入需求訪談、領域建模、拆票或 TDD。**Spec Kit** 適合團隊需要按階段審查一個功能，並從規格一路追溯到設計、任務與驗收。
+
+比較基準為 pstack for Codex `c0dcded`、Matt Pocock Skills `abeeaf9`、GitHub Spec Kit `v1.4.3`。操作範例採同一個既有專案情境，以公開文件與工作流定義推演。成本、速度與品質差異是定性判斷。三套工具的實際表現還會受到模型、專案測試、子代理工具和整合權限影響。 [pstack 指南](01-pstack.md) · [Matt Pocock Skills 指南](02-matt-pocock-skills.md) · [Spec Kit 指南](03-spec-kit.md)
+
+## 工作流與主要產物
+
+| 比較面向 | pstack for Codex | Matt Pocock Skills | Spec Kit |
+| --- | --- | --- | --- |
+| 日常入口 | `$poteto-mode` 接收目標與完成條件，依任務選擇工作手冊 | 開發者選取適合當下的 skill，可由 `ask-matt` 建議工作流 | Specify CLI 安裝和初始化。開發者在 Codex 協調 `$speckit-…` 的各階段 |
+| 常見功能流程 | 選手冊 → 讀程式與資料形狀 → 設計／實作 → 核對產品行為 → 交付證據 | 訪談 → 整理 spec → 拆出垂直切片 tickets → TDD 實作與審查 | 專案原則 → 需求規格 → 技術計畫 → 任務 → 實作 → 收斂檢查 |
+| 主要交接物 | 變更與驗證證據，可依任務另有決策紀錄、交接說明或 PR | `GLOSSARY.md` 與 ADR 保存長期脈絡，spec 和 tickets 保存本次交付內容 | 功能目錄下的 `spec.md`、`plan.md`、`tasks.md`，另有專案原則與適用的設計產物 |
+| 人工決策點 | 確認任務範圍、不可自行決定的產品取捨、完成條件和外部操作 | 回答領域與需求問題，確認測試介面、拆票和阻擋關係 | 在每階段核對文件，特別是規格、架構取捨、需求清單及驗收證據 |
+| 平行分工 | 可按覆蓋範圍、設計替代方案或驗證目標分派工作，主代理收斂結果 | `implement-spec` 可在獨立 worktree 實作阻擋條件已解除的 tickets | `tasks.md` 可標註可平行工作。執行方式取決於代理能力及是否配置 workflow |
+| 變更管理 | 更新任務的目標與完成條件，調整 playbook 步驟並重驗受影響處 | 更新 spec 與 tickets 的驗收條件，領域用語或架構決策改變時再更新相應文件 | 更新持有該決策的產物，向後同步設計與任務，再分析、實作和收斂 |
+| Codex 導入 | 用第三方移植版的 Python 安裝器連結 skills，進階能力視個別相依和工具而定 | 官方儲存庫提供 Codex plugin 安裝，工程 skills 需設定 tracker 與領域文件 | 安裝 Specify CLI 並以 `codex` 整合初始化專案，產生 Codex skills 與專案資源 |
+
+各工具也能走其他路徑。pstack 可調查缺陷、效能或重構，Matt Pocock Skills 可從既有工單或 `diagnosing-bugs` 開始，Spec Kit 有可獨立採用的 bug fixing 和構想評估擴充。 [pstack 工作手冊入口](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/02-poteto-mode.md) · [Matt Pocock skill 索引](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/README.md#reference) · [Spec Kit v1.4.3 文件](https://github.com/github/spec-kit/tree/v1.4.3)
+
+## 同一案例走三遍
+
+### 起點與完成條件
+
+在既有 ASP.NET Core 專案的訂單查詢新增 CSV 匯出。三套工具都用同樣的測試資料和驗收條件。
+
+| 條件 | API 層要觀察到的結果 |
+| --- | --- |
+| 沿用既有查詢篩選 | 同一組篩選條件下，匯出的訂單和既有查詢允許顯示的訂單相符。資料中含至少一筆不符合條件的訂單作對照 |
+| 只匯出呼叫者可讀取的訂單 | 提供符合篩選但呼叫者無權讀取的訂單，確認它不出現在 CSV |
+| 空結果保留 CSV 欄名 | 選用無相符訂單的篩選條件，確認回應有欄名且無資料列 |
+
+| 時點 | pstack for Codex | Matt Pocock Skills | Spec Kit |
+| --- | --- | --- | --- |
+| 開始 | 把三項驗收條件交給 `$poteto-mode`。主代理進 feature 路徑，先查既有篩選與授權的責任邊界 | 用 `grill-with-docs` 釐清「可讀取」與「同一組篩選」的定義，將共識與 API 測試介面整理進 spec | 用 `$speckit-specify` 形成使用者故事、相容要求和成功準則。必要時先 clarify，再由 plan 定義如何重用現有邊界 |
+| 拆解與實作 | 以可驗證的小步加上匯出。若有代理容量，可分派相互獨立的 API 行為檢查與唯讀審查 | 用 `to-tickets` 拆出可匯出資料的第一條路徑和其後的回歸工作，按阻擋關係用 `implement` 完成 | 用 `$speckit-tasks` 連接項目與使用者故事。可先 analyze 檢查三個條件是否都映射到工作，再開始 implement |
+| 交付 | 主代理回報同一組篩選、不可見資料和空結果的實際證據，並標示未能檢查的條件 | 讓 API 測試呈現新增行為，做規格與程式兩層審查。tickets 中的驗收結果可供下個實作者查閱 | 核對程式和 API 測試結果，再用 converge 檢查實作有沒有遺漏文件中的要求，必要時追加待辦 |
+
+### 規格確認後新增匯出角色
+
+假設產品後來要求「已登入者必須有匯出角色才能匯出」。本例約定已登入但無角色時回應 `403`。具備角色的帳號仍按原來的資料可見範圍與篩選匯出，空結果仍需有欄名。這同時涉及端點能否使用，以及端點能回傳哪些訂單。
+
+| 工具 | 回到哪個階段 | 接手者如何知道已完成 |
+| --- | --- | --- |
+| pstack | 主代理更新完成條件，重查既有授權邊界，將角色檢查和回歸驗證納入工作手冊。若中途換代理，交接說明指向最新決定與測試 | 報告包含無角色的 `403`、有角色時的資料可見範圍，以及原有三個條件的證據 |
+| Matt Pocock Skills | 有政策語意待定時再用訪談 skill。更新 tracker 的 spec 與受影響 tickets，在票上寫清楚拒絕行為和原資料範圍。涉及持久的架構決定時，再補 ADR | 工單的驗收條件、API 測試和規格審查一起覆蓋新角色及原本範圍 |
+| Spec Kit | 先更新 `spec.md` 的使用條件，再更新 `plan.md` 和適用的端點合約，最後調整 `tasks.md`。視風險執行 analyze、implement、converge | 同一項要求可以從規格追到設計、工作項目與 API 測試，收斂檢查對照本輪更新的文件 |
+
+## 優缺點與成本從哪裡來
+
+| 工具 | 優點 | 代價與容易出現的問題 |
+| --- | --- | --- |
+| **pstack for Codex** | 單一入口覆蓋多種工程任務。工作手冊能依任務要求選實際產品驗證、隔離審查或設計比較。主代理有明確的整合責任 | 檢查越多、代理越多，時間與 token 費用越高。分工可用性取決於 Codex 執行環境。若只在聊天中記錄目標與驗證，跨聊天接手時需另找決策與證據位置 |
+| **Matt Pocock Skills** | 可逐項導入。領域詞彙和 ADR 能延續到下一個功能，tickets 可沿用團隊的 tracker。垂直切片與 TDD 讓可觀察行為較早進入回饋循環 | 需要人判斷下一個 skill，訪談和拆票品質也仰賴人確認。tracker 路徑、規格和票若不同步，代理可能在過期驗收條件上工作。大規模平行仍有 worktree 與整合成本 |
+| **Spec Kit** | 文件位置與審查順序較可預期。跨角色協作時，需求、設計和任務可以分階段核對。需求改動後，analyze 能協助檢查文件間的缺漏 | 初始化會加入受管理資源。功能越常變動，維護多份相關產物的成本越高。清單勾選和收斂狀態各有特定意義，交付仍須核對實際程式與測試證據 |
+
+三者的驗證重點也不同。pstack 可要求實際以使用者路徑操作應用，讓交付附上可重跑的證據。Matt Pocock Skills 用 TDD 在每個切片收集回饋，再用 spec 審查核對實作。Spec Kit 的 analyze 查文件一致性，converge 查實作與文件的落差，測試要求仍由專案原則及該功能的規格和任務落實。若專案本身缺少可執行的 API 測試，三套流程都需要安排足以觀察結果的驗證方式。 [pstack 驗證指南](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/06-verify-and-ship.md) · [Matt Pocock TDD](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/tdd/SKILL.md) · [Spec Kit 檢查指令](https://github.com/github/spec-kit/blob/v1.4.3/docs/reference/agentic-sdd.md)
+
+## 依情境選擇
+
+| 你的主要需求 | 優先考慮 | 原因 |
+| --- | --- | --- |
+| **個人快速迭代**，功能概念還模糊，或只想補需求澄清、TDD、審查其中一環 | Matt Pocock Skills | 先使用需要的 skill。有跨聊天交接需求時，再把結論寫進 spec 或 ticket |
+| **維護既有系統**，需要查根因、遵守相容要求，或在真實介面證明修復 | pstack for Codex | 可交代完成條件與既有證據，讓主代理選擇對應工作手冊，再以實際驗證和差異交付 |
+| **跨角色協作**，產品要審需求、技術負責人要審設計、QA 要能追查驗收 | Spec Kit | 各角色能找到負責的文件，也能從使用者故事追到實作和驗證工作 |
+| **團隊已有成熟的 tracker 流程**，想讓代理對齊詞彙或依工單平行做事 | Matt Pocock Skills | 既有 tracker 可持續承載工作。可從 `grill-with-docs`、`to-tickets` 或日常 TDD 開始，視票的獨立程度使用 `implement-spec` |
+
+若需要混用，可以由 Spec Kit 的 `spec.md` 持有功能需求，用 Matt Pocock 的訪談 skill 釐清決策，再由 pstack 驗證高風險的 API 路徑。把訪談結論和驗證證據回填到該功能的規格與既有審查紀錄。若團隊以 tracker 的 spec 為主，則讓它繼續負責驗收條件，其他工具引用同一份規格。此安排來自三套流程的責任分工，適用前提是團隊已同意哪裡保存正式需求。
+
+## 官方 GitHub 與版本基準
+
+- **pstack** 由 Lauren Tan 發布於 Cursor 插件庫。本篇以 HyperLee 的 Codex 移植版比較。 [官方 Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) · [Codex 移植版 c0dcded](https://github.com/HyperLee/pstack/tree/c0dcded4c70b16c311212bbf2bb0b680b611a9c7)
+- **Matt Pocock Skills** 以 `abeeaf9` 的 README 與工程 skills 為基準。 [官方 GitHub](https://github.com/mattpocock/skills) · [固定提交](https://github.com/mattpocock/skills/tree/abeeaf95660ba9e8b7c753eb38f441ca707a8823)
+- **GitHub Spec Kit** 以 `v1.4.3` 的核心 SDD、CLI 和 Codex 整合為基準。 [官方 GitHub](https://github.com/github/spec-kit) · [v1.4.3 發布紀錄](https://github.com/github/spec-kit/releases/tag/v1.4.3)
