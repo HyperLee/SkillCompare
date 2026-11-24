@@ -70,6 +70,26 @@
 
 若需要混用，可以由 Spec Kit 的 `spec.md` 持有功能需求，用 Matt Pocock 的訪談 skill 釐清決策，再由 pstack 驗證高風險的 API 路徑。把訪談結論和驗證證據回填到該功能的規格與既有審查紀錄。若團隊以 tracker 的 spec 為主，則讓它繼續負責驗收條件，其他工具引用同一份規格。若用 Superpowers 按計畫實作，可讓設計與實作計畫引用同一份正式需求，並把測試結果回填到既有審查紀錄。
 
+## 個人使用感想
+
+### pstack for Codex
+
+我還在摸索 pstack。現在我會先用 `$poteto-mode` 說明目標與完成條件，讓主代理依任務選擇工作手冊。它跟 Matt Pocock Skills、Spec Kit 一樣，熟悉流程後我比較知道怎麼交代任務。對 pstack 而言，我會先從能實際驗證的完成條件著手。 [Codex 入口指南](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/02-poteto-mode.md)
+
+我目前還沒感受到 Lauren Tan 分享的大量交付 PR 的效果。她分享的是多個代理平行做事、用可重跑的方式驗證變更，再接上 PR 審查與交付的整套做法。在 Codex 移植版裡，能做到哪一步也取決於環境可用的代理工具、專案的驗證方式和 PR 操作權限。 [Lauren Tan 訪談](https://www.youtube.com/watch?v=MN9dGgmLyso) · [Codex 驗證與交付](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/06-verify-and-ship.md)
+
+### Matt Pocock Skills
+
+我的感受是它比較以人為本。用 `grill-with-docs` 做一輪「靈魂拷問」時，AI 會查現況、追問業務規則並提出建議，我來決定產品方向與取捨。像是訂單匯出時哪些資料可以給誰看，先把規則問清楚，再整理規格、拆票和實作，也能減少 AI 自行猜測需求的情況。 [官方 skill 索引](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/README.md#reference) · [訪談方式](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/productivity/grilling/SKILL.md)
+
+### Spec Kit
+
+我需要先熟悉各階段在做什麼，以及在 Codex 裡要用哪個 `$speckit-…` skill。完整走一輪，很像看一個團隊分工交接。PM 可以確認需求，SA 可以審技術方案，工程師依任務實作，QA 則能回頭追查驗收條件和驗證結果。這種分工讓我覺得流程完整、各階段的責任也很清楚。`clarify`、`checklist` 和 `analyze` 可以依功能的模糊程度和風險選用。 [Codex 整合](https://github.com/github/spec-kit/blob/v1.4.3/docs/integrations/codex.md) · [SDD 指令參考](https://github.com/github/spec-kit/blob/v1.4.3/docs/reference/agentic-sdd.md)
+
+### Superpowers
+
+我用起來比較順，因為安裝後，代理會依任務載入適用的 skill，少了我在每個階段手動切換的負擔。以新功能為例，代理先跟我釐清需求，由我確認設計，再整理成可執行的實作計畫。我同意開始後，代理就能沿著計畫做實作、測試和審查。 [官方工作流程](https://github.com/obra/superpowers/blob/v7.0.1/README.md#the-basic-workflow)
+
 ## 官方 GitHub 與版本基準
 
 - **pstack** 由 Lauren Tan 發布於 Cursor 插件庫。本篇以 HyperLee 的 Codex 移植版比較。 [官方 Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) · [Codex 移植版 c0dcded](https://github.com/HyperLee/pstack/tree/c0dcded4c70b16c311212bbf2bb0b680b611a9c7)
