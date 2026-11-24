@@ -90,6 +90,19 @@
 
 我用起來比較順，因為安裝後，代理會依任務載入適用的 skill，少了我在每個階段手動切換的負擔。以新功能為例，代理先跟我釐清需求，由我確認設計，再整理成可執行的實作計畫。我同意開始後，代理就能沿著計畫做實作、測試和審查。 [官方工作流程](https://github.com/obra/superpowers/blob/v7.0.1/README.md#the-basic-workflow)
 
+## 與其他使用者心得比對
+
+公開試用與討論中，有使用者也重視 Spec Kit 的分階段交接、Matt Pocock Skills 的需求訪談，以及 Superpowers 自動接續流程帶來的便利。比較有分歧的是完整流程花的時間值不值得，以及 pstack 在不同工具環境裡能帶來多少效益。以下是個別使用案例，涵蓋不同專案規模與代理工具。
+
+| 工具 | 公開使用回饋與個人感想的對照 |
+| --- | --- |
+| **pstack for Codex** | 有 Cursor 使用者把 pstack 搭配 Cursor Projects、雲端代理和驗證流程，回報拆工與驗證更順。同一串也有人肯定 pstack，仍選擇自己審查 PR，另有使用者反映預設設定的成本較高。這些案例的工具與交付安排和我在 Codex 裡試用 `$poteto-mode` 的情境有差異。 [Cursor 使用者經驗與留言](https://www.reddit.com/r/cursor/comments/1xyko4b/killer_combo_cursor_projects_pstack_huge/) |
+| **Matt Pocock Skills** | 有實作者試用 `grill-with-docs` 後，認為它問到了值得先確認的問題，呼應我想先釐清業務規則、自己掌握方向的做法。也有人反映訪談問得太多，尤其是需求已經明確時。 [實作評測](https://blog.scottlogic.com/2026/10/19/an-honest-review-of-matt-pococks-skills.html) · [使用者討論](https://www.reddit.com/r/ClaudeAI/comments/1vr72hz/grill_plan_skills_suck_anything_better/) |
+| **Spec Kit** | 有團隊試用後認為，規格與計畫讓工作更容易在實作前審查，和我感受到的分階段交接相近。另一位使用者在同一個小型 CLI 上對照試做，完整流程抓到了額外的邊界案例，也花了更多成本。流程的完整度對跨角色交接有價值，小任務則要衡量審閱產物的時間。 [團隊試用回饋](https://github.com/github/spec-kit/discussions/2315) · [小型 CLI 對照試用](https://www.reddit.com/r/ClaudeAI/comments/1xof63m/tried_githubs_spec_kit_in_claude_code_vs_plain/) |
+| **Superpowers** | 有使用者覺得它在 Claude Code 裡接得很順，換到 OpenCode 則覺得 skill 觸發太頻繁。也有人在新專案感受到好處，但在已有文件與工作流的專案覺得耗時。這補足了我對「順暢」的觀察。手動切換 skill 的負擔減少了，整體耗時仍會受任務規模和既有流程影響。 [跨工具使用回饋](https://www.reddit.com/r/opencodeCLI/comments/1roe3m4/how_is_your_experience_with_superpowers_in/) · [新舊專案使用回饋](https://www.reddit.com/r/ClaudeCode/comments/1uxh2ck/built_an_entire_app_with_vanilla_claude_code_is/) |
+
+也有使用者把 Matt Pocock Skills 和 pstack 接在一起。先用訪談和規格把方向定清楚，再用 pstack 實作與驗證。這個例子讓兩套工具的差異更具體，前者的價值在開工前就能感受到，後者則要看實作與交付時拿到了哪些驗證證據。 [混用經驗](https://www.reddit.com/r/cursor/comments/1xyko4b/killer_combo_cursor_projects_pstack_huge/)
+
 ## 官方 GitHub 與版本基準
 
 - **pstack** 由 Lauren Tan 發布於 Cursor 插件庫。本篇以 HyperLee 的 Codex 移植版比較。 [官方 Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack) · [Codex 移植版 c0dcded](https://github.com/HyperLee/pstack/tree/c0dcded4c70b16c311212bbf2bb0b680b611a9c7)
