@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-SkillCompare documents four AI-assisted development workflows. Start with `README.md` for the guide index and `04-workflow-comparison.md` for the side-by-side comparison. The individual guides are `01-pstack.md`, `02-matt-pocock-skills.md`, `03-spec-kit.md`, and `05-superpowers.md`. All four use the same order CSV export scenario. The repository contains Markdown documentation and has no application source, test suite, or asset directory.
+SkillCompare documents five AI-assisted development workflows. Start with `README.md` for the guide index and `04-workflow-comparison.md` for the side-by-side comparison. The individual guides are `01-pstack.md`, `02-matt-pocock-skills.md`, `03-spec-kit.md`, `05-superpowers.md`, and `06-addy-osmani-agent-skills.md`. All five use the same order CSV export scenario. The repository contains Markdown documentation and has no application source, test suite, or asset directory.
 
 ## Markdown Style and Naming
 
