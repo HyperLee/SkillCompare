@@ -49,7 +49,7 @@ codex plugin add mattpocock-skills@mattpocock
 
 垂直切片是可以從使用者入口一路執行的小功能。以 CSV 匯出為例，第一張票可以交付「已能讀取訂單的呼叫者可以匯出符合現有篩選的少量資料」，包含 API、必要的查詢整合、CSV 內容和測試。下一張票可在該路徑上驗證空結果與不同資料可見範圍。票的依賴由實際阻擋關係決定。
 
-測試介面（test seam）是能在測試中呼叫、也能觀察結果的邊界，例如以現有 API 測試送出匯出請求並讀取回應。一次驗證一項行為，先讓新測試因缺少該行為而失敗，再做最小實作使測試通過，最後在測試維持通過時整理程式。`code-review` 的兩個審查面向分別是程式是否符合專案規範，以及是否忠實交付票或 spec。 [TDD skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/tdd/SKILL.md) · [Code review skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/code-review/SKILL.md)
+測試介面（test seam）是能在測試中呼叫、也能觀察結果的邊界，例如以現有 API 測試送出匯出請求並讀取回應。`tdd` 一次驗證一項行為，先確認新測試因缺少該行為而失敗，再做最小實作使測試通過。這個版本將重構安排在審查階段。`code-review` 檢查程式是否符合專案規範，以及實作是否符合工單或 spec。 [TDD skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/tdd/SKILL.md) · [Code review skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/code-review/SKILL.md)
 
 ### 何時升級到 `implement-spec`
 
@@ -57,16 +57,124 @@ codex plugin add mattpocock-skills@mattpocock
 
 ## 訂單 CSV 匯出的操作範例
 
-本例使用 ASP.NET Core 和本機 Markdown tracker。每一列可在 Codex 中選取相應 skill，再加上右欄的文字。
+本例使用 ASP.NET Core 和本機 Markdown tracker。在 Codex 中依序選取 `grill-with-docs`、`to-spec`、`to-tickets` 和 `implement`，搭配右欄提示。表格最後兩列列出 `implement` 內的執行順序與提示。
 
-| 選取的 skill | 可直接改寫使用的提示 |
+| 階段與 skill | 可直接改寫使用的提示 |
 | --- | --- |
 | `grill-with-docs` | 我想加訂單 CSV 匯出。請先查看既有查詢，逐題確認哪些篩選應沿用、使用者能匯出哪些資料，以及空結果的內容。 |
 | `to-spec` | 把已確認的行為整理成訂單 CSV 匯出規格，先和我確認 API 層的測試介面。使用本機 Markdown tracker。 |
 | `to-tickets` | 讀取訂單 CSV 匯出規格，先切出可匯出符合篩選資料的最小路徑，再補齊空結果及資料可見性的回歸條件。把阻擋關係列在各票。 |
-| `implement` | 實作這個功能的可開始工單。透過現有 API 測試驗證篩選、資料可見性及空結果，最後做程式碼與規格審查。 |
+| `implement` | 實作訂單 CSV 匯出的可開始工單。先用 `tdd` 做行為測試與實作，跑完全套測試並確認通過後，再用 `code-review` 審查。 |
+| `implement` 內先用 `tdd` | 在已確認的 API 測試介面依序驗證篩選、資料可見性，以及零筆時仍有 CSV 欄名。每次先確認新測試因缺少該行為而失敗，再做最小實作讓它通過。 |
+| 全套測試通過後用 `code-review` | 對照專案規範和 `.scratch/order-csv-export/spec.md` 審查程式與測試，確認實作符合三項驗收條件。 |
+
+`implement` 會在可行時呼叫 `tdd`，完成實作與測試後再呼叫 `code-review`。如果要另外手動執行 `code-review`，等功能變更已有 commit，再指定 `main` 等比較基準。本版使用 `git diff <基準>...HEAD`，審查範圍是從共同祖先到 `HEAD` 的已提交變更。 [Implement skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement/SKILL.md) · [Code review 的比較基準](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/code-review/SKILL.md#1-pin-the-fixed-point)
 
 本例的規格可放在 `.scratch/order-csv-export/spec.md`，tickets 放在 `.scratch/order-csv-export/issues/`，例如 `01-export-filtered-orders.md`。用 API 層測試分別確認三項條件。匯出沿用同一套查詢篩選，CSV 僅含呼叫者可讀取的訂單，零筆時仍含 CSV 欄名。若團隊後來加上匯出角色限制，先確認哪些人受影響，更新 spec 和受影響的 tickets，再加一項行為測試。 [本機 Markdown tracker 規則](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md)
+
+## 補充範例：從零開發 Todo List
+
+本例假設要做一個個人使用的 ASP.NET Core Todo List 網頁，規格與工單使用本機 Markdown tracker。每次在 Codex 選取該階段的 skill，再貼上對應的提示。將提示中的 `<spec 路徑>` 和 `<工單 01 路徑>` 換成前一步回報的實際路徑。
+
+### 1. 用 `grill-with-docs` 釐清需求
+
+```text
+我想做一個個人用的 Todo List 網頁。使用者可以新增待辦、查看清單、
+標記完成、恢復未完成和刪除待辦。重新整理後，待辦及其狀態都要保留。
+
+請用 grill-with-docs 和我討論第一版。先查看專案結構、現有測試和資料
+儲存方式，沿用適合的專案慣例。如果是空專案，先把 ASP.NET Core 和
+SQLite 當作候選方案。
+
+請分輪提問。每題給一個建議答案，簡短說明它會怎麼影響使用者或實作。
+等我回答這一輪，再問依賴這些答案的問題。請確認標題規則、清單順序、
+完成後能否恢復、刪除方式，以及第一版是否需要編輯、登入、截止日期或分類。
+
+如果釐清了值得沿用的領域詞彙，就更新 GLOSSARY.md。如果做了值得長期
+保留的架構取捨，再提出 ADR。討論結束時，摘要已確認的行為和第一版範圍。
+```
+
+以下是使用者在訪談中可能給出的回答。後續提示以這些決定為例。
+
+```text
+標題去掉前後空白後必須有內容。只輸入空白時顯示錯誤，且不新增待辦。
+清單依建立時間由新到舊顯示。完成的待辦仍留在同一份清單，也可以恢復成未完成。
+刪除前要確認。取消時保留待辦，確認後永久刪除。
+第一版只做單人本機使用。編輯標題、登入、截止日期和分類留到之後。
+```
+
+### 2. 用 `to-spec` 整理功能規格
+
+```text
+請用 to-spec，根據剛才已確認的討論與專案現況，整理 Todo List 第一版功能規格。
+使用本機 Markdown tracker，完成後回報 spec 的實際路徑。
+
+規格請包含使用者故事、已確認的功能行為、資料保存規則、測試決策和第一版範圍。
+驗收條件請寫成能觀察的結果。
+
+- 有效標題會新增一筆待辦，依建立時間由新到舊顯示，重新整理後仍可看到。
+- 只輸入空白時會顯示錯誤，清單筆數不變。
+- 完成的待辦仍在清單上，且可以恢復未完成。重新整理後保留最後一次設定的狀態。
+- 取消刪除時，待辦仍在清單上。確認刪除後，重新整理也看不到這筆待辦。
+
+寫入 spec 前，先指出要透過哪個公開介面驗證這些行為，並等我確認。
+若專案已有 HTTP 或頁面整合測試，優先沿用。
+```
+
+例如，可確認透過 HTTP 整合測試提交新增表單，再請求清單頁檢查結果。這個公開測試介面會沿用到 `implement`。
+
+### 3. 用 `to-tickets` 拆成可驗收的工單
+
+```text
+請用 to-tickets，讀取 <spec 路徑> 並提出可以逐張驗收的工單。
+每張票請列出交付的使用者行為、驗收條件和必須先完成的工單。
+
+第一張票先交付一條完整的路徑，使用者可以打開清單、新增有效待辦，
+重新整理後仍看得到它。接著依規格安排標題驗證、完成與恢復、刪除。
+每張票的結果都應能透過頁面或已確認的公開 HTTP 介面驗證。
+
+請先列出拆票建議和依賴關係，等我確認後，再將每張工單寫成一個本機 Markdown 檔，
+並回報各檔案的路徑。
+```
+
+| 工單 | 交付與驗收 | 前置工單 |
+| --- | --- | --- |
+| 01 新增並查看待辦 | 新增有效待辦後依建立時間由新到舊顯示，重新整理後仍存在。 | 可直接開始 |
+| 02 驗證標題 | 純空白標題會顯示錯誤，清單筆數不變。 | 01 |
+| 03 完成與恢復待辦 | 完成的待辦仍在清單上，可恢復未完成。重新整理後保留最後一次設定的狀態。 | 01 |
+| 04 刪除待辦 | 取消時保留待辦，確認後移除。重新整理後仍不出現。 | 01 |
+
+### 4. 用 `implement` 逐張實作與審查
+
+先交付工單 01，確認新增與重新整理的流程可用，再將提示換成下一張可開始的工單及該票的驗收條件。
+
+```text
+請用 implement 實作 <工單 01 路徑>。以 <spec 路徑> 為準，
+透過已確認的公開測試介面做 TDD。
+
+一次驗證一項行為。先寫一個測試並執行，確認它因缺少該行為而失敗，
+再做最小實作讓它通過。先讓使用者能新增一筆有效待辦並在清單看到它。
+接著驗證重新請求清單頁後，該筆待辦仍存在。新增第二筆時，檢查較新的待辦排在前面。
+
+完成這張票後，跑全套測試，再用 code-review 對照專案規範、工單驗收條件
+和原始 spec。若發現行為缺漏，先補一個會失敗的測試，再修正並重跑測試。
+最後回報交付的行為、測試結果和審查發現。
+```
+
+### 5. 選用 `code-review` 審查整個功能
+
+全部工單完成且功能變更已有 commit 後，可以審查它們合起來是否符合 spec。下例假設功能分支從 `main` 開始，實際使用時請指定對應的分支或提交。
+
+```text
+請用 code-review 審查目前分支的 Todo List 第一版。
+比較基準是 main，功能規格在 <spec 路徑>。
+
+請分別回報程式是否符合專案規範，以及功能是否符合 spec。
+特別檢查新增後標記完成、重新整理、恢復未完成、再刪除的完整流程。
+也請指出哪些驗收條件缺少測試。先回報審查結果。
+```
+
+如果整份 Todo List 規格可以一次驗收，也可在 `to-spec` 完成後直接交給 `implement`。需要分次交付時，再用 `to-tickets` 拆票。 [Implement skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/implement/SKILL.md) · [Code review skill](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/code-review/SKILL.md)
 
 ## 優點與常見卡點
 
