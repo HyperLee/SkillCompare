@@ -24,6 +24,42 @@ specify init --here --force --integration codex
 
 `constitution` 通常在專案建立原則時執行，原則變更時再更新。之後每個功能重複規格、計畫、拆解、實作與收斂。若有影響驗收的歧義或需要多人審查，可加上表中的三個選用步驟。
 
+```text
+    [專案原則] $speckit-constitution
+       產物：.specify/memory/constitution.md
+       |
+       v
+    [功能規格] $speckit-specify
+       產物：specs/<feature>/spec.md
+       |
+       +-- 選用 $speckit-clarify：將澄清結果補入 spec.md
+       |
+       v
+    [技術計畫] $speckit-plan
+       產物：plan.md 與設計文件
+             例如 research.md、data-model.md、quickstart.md
+             有外部介面時可產生 contracts/
+       |
+       +-- 選用 $speckit-checklist：產生需求品質清單，由審查者核對
+       |
+       v
+    [工作清單] $speckit-tasks
+       產物：依使用者故事與工作依賴安排的 tasks.md
+       |
+       +-- 選用 $speckit-analyze：比對 spec.md、plan.md、tasks.md
+       |                         回報衝突、遺漏及歧義
+       v
++-> [實作] $speckit-implement
+|      產物：程式變更、測試結果與 tasks.md 的進度
+|      |
+|      v
+|   [收斂檢查] $speckit-converge
+|      |
++------+- 發現缺口：將新待辦附加到 tasks.md，回到實作
+       |
+       +-- Converged --> 依團隊流程驗收、審查或開 PR
+```
+
 | 順序 | Codex skill | 輸入與產物 | 人工審查點 |
 | --- | --- | --- | --- |
 | 1 | `$speckit-constitution` | 將專案共同接受的原則寫入 `.specify/memory/constitution.md` | 確認相容、測試與維護等規則有具體依據 |

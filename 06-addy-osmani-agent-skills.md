@@ -114,6 +114,33 @@ Claude Code 的原生安裝入口如下。名稱撞到宿主內建命令時，�
 
 在既有 ASP.NET Core 專案的訂單查詢新增 CSV 匯出。同一組篩選要選到既有查詢允許顯示的訂單，符合篩選但呼叫者無權讀取的訂單必須排除，空結果仍需保留 CSV 欄名。以下採 Codex 的 skill 入口，Claude Code 可透過對應命令走同樣的驗收步驟。
 
+```text
+[確認規格] spec-driven-development
+   產物：SPEC.md，記錄功能目標、修改界線與 API 驗收條件
+   |
+   +-- 要建立共用品質門檻時，用 constraint-driven-development
+   |   產物：CONSTRAINTS.md，記錄門檻、檢查命令與執行時點
+   |
+   v
+[規劃可逐項驗收的工作] planning-and-task-breakdown
+   產物：tasks/plan.md，記錄相依順序與驗證方式
+         tasks/todo.md 或指定 tracker，記錄任務狀態
+   |
+   v
+[逐項實作與驗證] incremental-implementation + test-driven-development
+   |  每項先看測試失敗，再做最小實作，重跑回歸與建置
+   |  產物：程式變更、API 測試結果、建置結果與任務進度
+   |
+   +-- 還有可開始的任務：回到本階段，驗證下一項
+   |
+   v
+[審查與交付] code-review-and-quality
+   產物：審查結果與交接紀錄，指向差異、測試和未驗項目
+   |
+   +-- 需要上線時用 shipping-and-launch
+       產物：上線檢查、監測項目、阻擋條件與回復方式
+```
+
 | 階段 | 在 Codex 可以怎麼交代 | 可檢查的產物 |
 | --- | --- | --- |
 | 確認規格 | 用 `spec-driven-development` 查現有查詢、篩選與訂單可見範圍的責任。先定義三項 API 驗收，並請人確認規格。 | `SPEC.md` 記錄目標、現有專案命令、修改界線與驗收條件。 |

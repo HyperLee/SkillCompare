@@ -36,6 +36,29 @@ codex plugin add mattpocock-skills@mattpocock
 
 這是一條適合完整功能的組合。規模較小時可直接從既有工單進 `implement`，明確的缺陷可先用 `diagnosing-bugs`。`ask-matt` 可協助判斷要選哪個 skill。套件區分使用者主動選取的 skills，以及代理可在任務中自行挑用的 skills。前者包含 `grill-with-docs`、`to-spec`、`to-tickets` 和 `implement`，後者包含 `tdd`、`code-review` 與 `diagnosing-bugs`。 [官方 skill 索引](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/README.md#reference)
 
+```text
+[釐清需求] grill-with-docs
+   產物：已確認的匯出行為、GLOSSARY.md 詞彙更新，
+         以及需要長期保留的架構決策紀錄（ADR）
+   |
+   v
+[整理規格] to-spec
+   產物：tracker 中的 spec，包含需求、API 測試介面與驗收條件
+   |
+   v
+[拆出可驗收的工單] to-tickets
+   產物：各張 ticket 的交付行為、驗收條件與阻擋關係
+   |
+   v
+[實作與審查] implement
+   tdd：先看行為測試失敗，再做最小實作讓它通過
+   全套測試通過後，以 code-review 核對 spec 與專案規範
+   產物：程式變更、行為測試、審查結果與目前分支的提交
+   |
+   +-- 多張票已解除阻擋時，可改用 implement-spec
+       產物：各票在獨立分支與 worktree 完成後的整合結果
+```
+
 | 階段 | 輸入與操作 | 產物與人工檢查點 |
 | --- | --- | --- |
 | `grill-with-docs` | 給它功能構想、已有程式與未決事項。請代理依既有詞彙和程式逐題釐清 | 已確認的行為、詞彙表更新，及值得長期保留的架構決策紀錄（ADR）。人要確認領域語意及具產品影響的取捨 |

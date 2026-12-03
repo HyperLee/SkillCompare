@@ -11,6 +11,35 @@
 
 ## 從構想到交付
 
+```text
+[釐清需求並確認設計] brainstorming
+   產物：已確認的匯出行為與設計
+         小變更可在聊天確認，需要保存時可寫入 docs/superpowers/specs/
+   |
+   +-- 視需要用 using-git-worktrees：隔離變更並建立測試基準
+   |
+   v
+[撰寫實作計畫] writing-plans
+   產物：docs/superpowers/plans/ 下的計畫，列出步驟與驗證方式
+   |
+   v
+[實作與審查] test-driven-development
+   |  每個行為依序走紅燈、綠燈、重構
+   |
+   +-- subagent-driven-development：逐項實作、規格審查、程式碼審查
+   +-- executing-plans：在目前工作階段依序實作與驗證
+   |
+   產物：程式變更、測試結果與審查紀錄
+   |
+   v
+[驗證完成條件] verification-before-completion
+   產物：可重跑的驗證指令與最新執行結果
+   |
+   v
+[分支收尾] finishing-a-development-branch
+   產物：供開發者確認的整合與分支處置選項
+```
+
 | 階段 | 工作方式 | 主要產物或證據 |
 | --- | --- | --- |
 | 需求與設計 | `brainstorming` 釐清目標、範圍及取捨，請開發者確認設計 | 小變更可在聊天確認。需要保存的設計可寫入 `docs/superpowers/specs/` |
