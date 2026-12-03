@@ -8,6 +8,7 @@
 
 | 比較面向 | pstack for Codex | Matt Pocock Skills | Spec Kit | Superpowers | Addy Osmani Agent Skills |
 | --- | --- | --- | --- | --- | --- |
+| Star 數量 | [21,187](https://github.com/cursor/plugins)（整個插件庫） | [338,065](https://github.com/mattpocock/skills) | [153,559](https://github.com/github/spec-kit) | [331,649](https://github.com/obra/superpowers) | [122,230](https://github.com/addyosmani/agent-skills) |
 | 日常入口 | `$poteto-mode` 接收目標與完成條件，依任務選擇工作手冊 | 開發者選取適合當下的 skill，可由 `ask-matt` 建議工作流 | Specify CLI 安裝和初始化。開發者在 Codex 協調 `$speckit-…` 的各階段 | 安裝後，代理依任務辨識並載入適用的 skill。新功能通常由 `brainstorming` 開始 | 按需選取共用 skill，或在 Claude Code 以 `/spec`、`/plan` 等生命週期命令進入 |
 | 常見功能流程 | 選手冊 → 讀程式與資料形狀 → 設計／實作 → 核對產品行為 → 交付證據 | 訪談 → 整理 spec → 拆出垂直切片 tickets → TDD 實作與審查 | 專案原則 → 需求規格 → 技術計畫 → 任務 → 實作 → 收斂檢查 | 需求討論 → 確認設計 → 撰寫計畫 → TDD 實作與審查 → 驗證與收尾 | 確認規格 → 計畫與垂直切片 → 逐項 TDD、回歸與建置 → 審查 → 確認上線條件 |
 | 主要交接物 | 變更與驗證證據，可依任務另有決策紀錄、交接說明或 PR | `GLOSSARY.md` 與 ADR 保存長期脈絡，spec 和 tickets 保存本次交付內容 | 功能目錄下的 `spec.md`、`plan.md`、`tasks.md`，另有專案原則與適用的設計產物 | 已確認的設計、逐步實作計畫，以及測試與審查結果 | `SPEC.md`、`tasks/plan.md`、`tasks/todo.md` 或指定 tracker。專案品質要求可記在 `CONSTRAINTS.md` |
@@ -15,6 +16,8 @@
 | 平行分工 | 可按覆蓋範圍、設計替代方案或驗證目標分派工作，主代理收斂結果 | `implement-spec` 可在獨立 worktree 實作阻擋條件已解除的 tickets | `tasks.md` 可標註可平行工作。執行方式取決於代理能力及是否配置 workflow | 可按計畫派子代理逐項實作及審查，並依相依關係安排順序。也可在目前工作階段依序執行 | 計畫可標記獨立工作。Claude Code 的 `/ship` 可並行交給程式審查、安全與測試角色，再由主代理彙整 |
 | 變更管理 | 更新任務的目標與完成條件，調整 playbook 步驟並重驗受影響處 | 更新 spec 與 tickets 的驗收條件，領域用語或架構決策改變時再更新相應文件 | 更新持有該決策的產物，向後同步設計與任務，再分析、實作和收斂 | 更新設計及受影響的計畫步驟，補上驗收測試並重跑回歸驗證 | 更新待交付的規格與任務。已交付後用 `SPEC-<change>.md` 記錄變更，再按規格、計畫、實作與驗證推進 |
 | Codex 導入 | 用第三方移植版的 Python 安裝器連結 skills，進階能力視個別相依和工具而定 | 官方儲存庫提供 Codex plugin 安裝，工程 skills 需設定 tracker 與領域文件 | 安裝 Specify CLI 並以 `codex` 整合初始化專案，產生 Codex skills 與專案資源 | 從官方插件市集安裝。Codex App 由 Plugins 進入，Codex CLI 使用 `/plugins` | 由上游 Git marketplace 安裝原生外掛，再依任務選取共用 skills。Claude Code 的短命令與專家角色有各自的介接 |
+
+Star 數量查詢於 2026-12-03 14:36（台灣時間），取自 GitHub REST API 的 `stargazers_count`。pstack 是 Cursor 官方插件庫的子目錄，表中列的是 `cursor/plugins` 整個儲存庫的數量。
 
 各工具也能走其他路徑。pstack 可調查缺陷、效能或重構，Matt Pocock Skills 可從既有工單或 `diagnosing-bugs` 開始，Spec Kit 有可獨立採用的 bug fixing 和構想評估擴充，Superpowers 可用 `systematic-debugging` 調查既有缺陷，Agent Skills 可從 `code-review-and-quality` 或 `debugging-and-error-recovery` 直接處理眼前工作。 [pstack 工作手冊入口](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/02-poteto-mode.md) · [Matt Pocock skill 索引](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/README.md#reference) · [Spec Kit v1.4.3 文件](https://github.com/github/spec-kit/tree/v1.4.3) · [Superpowers 工作流程](https://github.com/obra/superpowers/blob/v7.0.1/README.md#the-basic-workflow) · [Agent Skills 技能索引](https://github.com/addyosmani/agent-skills/blob/0.6.18/README.md#all-26-skills)
 
