@@ -82,13 +82,13 @@ Agent Skills 和 Spec Kit 都能從規格追到計畫與任務。Agent Skills �
 
 ### pstack for Codex
 
-我還在摸索 pstack，因為釋出的是 CURSOR Plugin 要透過 codex 使用要去改寫但是有些沒辦法完全轉換。現在我會先用 `$poteto-mode` 說明目標與完成條件，讓主代理依任務選擇工作手冊。它跟 Matt Pocock Skills、Spec Kit 一樣，熟悉流程後我比較知道怎麼交代任務。對 pstack 而言，我會先從能實際驗證的完成條件著手。 [Codex 入口指南](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/02-poteto-mode.md)
+我還在摸索 pstack，因為釋出的是 CURSOR Plugin 要透過 codex 使用要去改寫但是有些沒辦法完全轉換以及工作流程關係比如 Slack or Linter 公司沒有導入體驗度不足，初步測試過幾輪單純用 Skill 沒有讓我特別想使用的吸引力。現在我會先用 `$poteto-mode` 說明目標與完成條件，讓主代理依任務選擇工作手冊。它跟 Matt Pocock Skills、Spec Kit 一樣，熟悉流程後我比較知道怎麼交代任務。對 pstack 而言，我會先從能實際驗證的完成條件著手。 [Codex 入口指南](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/02-poteto-mode.md)
 
 我目前還沒感受到 Lauren Tan 分享的大量交付 PR 的效果。她分享的是多個代理平行做事、用可重跑的方式驗證變更，再接上 PR 審查與交付的整套做法。在 Codex 移植版裡，能做到哪一步也取決於環境可用的代理工具、專案的驗證方式和 PR 操作權限。 [Lauren Tan 訪談](https://www.youtube.com/watch?v=MN9dGgmLyso) · [Codex 驗證與交付](https://github.com/HyperLee/pstack/blob/c0dcded4c70b16c311212bbf2bb0b680b611a9c7/docs/guide/06-verify-and-ship.md)
 
 ### Matt Pocock Skills
 
-我的感受是它比較以人為本。用 `grill-with-docs` 做一輪「靈魂拷問」時，AI 會查現況、追問業務規則並提出建議，我來決定產品方向與取捨。像是訂單匯出時哪些資料可以給誰看，先把規則問清楚，再整理規格、拆票和實作，也能減少 AI 自行猜測需求的情況。 [官方 skill 索引](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/README.md#reference) · [訪談方式](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/productivity/grilling/SKILL.md)
+我的感受是它比較以人為本(決策)，不讓 AI 幫忙決定減少偏差(換差)。用 `grill-with-docs` 做一輪「靈魂拷問」時，AI 會查現況、追問業務規則並提出建議，我來決定產品方向與取捨。像是訂單匯出時哪些資料可以給誰看，先把規則問清楚，再整理規格、拆票和實作，也能減少 AI 自行猜測需求的情況。 [官方 skill 索引](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/README.md#reference) · [訪談方式](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/productivity/grilling/SKILL.md)
 
 ### Spec Kit
 
